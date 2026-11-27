@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop details - LocalShop Finder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0" defer></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container">
+      <p class="section"><a href="index.html">&larr; Back to search</a></p>
+      <div id="shop"><div class="loading"><span class="spinner"></span> Loading shop...</div></div>
+
+      <section class="section" id="products-section" hidden>
+        <div class="section-head">
+          <h2>Products and stock</h2>
+          <input id="filter" type="search" placeholder="Filter products in this shop" maxlength="60" aria-label="Filter products">
+        </div>
+        <div id="products"></div>
+      </section>
+
+      <section class="section" id="enquiry-section" hidden>
+        <div class="card">
+          <h2>Ask the shop</h2>
+          <p class="muted small">Ask about availability, bulk orders or holding an item for you. The shop owner replies in your Account page.</p>
+          <div id="enquiry-login" hidden><a class="btn" id="enquiry-login-link" href="login.html">Log in to send an enquiry</a></div>
+          <form id="enquiry-form" hidden>
+            <div class="grid-2">
+              <div class="field">
+                <label for="enq-product">Product (optional)</label>
+                <select id="enq-product"><option value="">General question</option></select>
+              </div>
+              <div class="field">
+                <label for="enq-phone">Your phone (optional)</label>
+                <input id="enq-phone" type="tel" maxlength="20" pattern="[0-9+ \-]{7,20}" placeholder="So the shop can call you">
+              </div>
+            </div>
+            <div class="field">
+              <label for="enq-message">Message</label>
+              <textarea id="enq-message" required minlength="3" maxlength="1000" placeholder="Is this available today? Can you keep 2 for me until 6 pm?"></textarea>
+            </div>
+            <button class="btn" type="submit" id="enq-submit">Send enquiry</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

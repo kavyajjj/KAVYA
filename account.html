@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account - LocalShop Finder</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0" defer></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container">
+      <h1 class="section">My account</h1>
+      <div class="grid-2">
+        <section class="card">
+          <h2>Profile</h2>
+          <form id="profile-form">
+            <div class="field"><label for="p-email">Email</label><input id="p-email" disabled></div>
+            <div class="field"><label for="p-name">Full name</label><input id="p-name" required minlength="2" maxlength="100"></div>
+            <div class="field"><label for="p-phone">Phone</label><input id="p-phone" type="tel" maxlength="20" pattern="[0-9+ \-]{7,20}"></div>
+            <p class="muted small">Account type: <strong id="p-role"></strong></p>
+            <button class="btn" type="submit" id="p-save">Save profile</button>
+          </form>
+        </section>
+        <section class="card">
+          <h2>Saved shops</h2>
+          <div id="favs"><div class="loading"><span class="spinner"></span></div></div>
+        </section>
+      </div>
+      <section class="section">
+        <h2>My enquiries</h2>
+        <div id="enquiries"><div class="loading"><span class="spinner"></span></div></div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

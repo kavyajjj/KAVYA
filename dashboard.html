@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop dashboard - LocalShop Finder</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0" defer></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container">
+      <div id="loading" class="loading"><span class="spinner"></span> Loading your shop...</div>
+
+      <!-- Shown when the owner has not created a shop yet -->
+      <section id="create-shop" class="section" hidden>
+        <h1>Register your shop</h1>
+        <p class="muted">Fill in your shop details. Our team verifies every shop (usually by phone or a visit) before it appears in search.</p>
+        <div class="card" id="create-shop-card"></div>
+      </section>
+
+      <!-- Main dashboard -->
+      <section id="dash" hidden>
+        <div class="section section-head">
+          <div><h1 id="shop-title"></h1><div id="shop-status"></div></div>
+          <a class="btn btn-ghost btn-small" id="view-public" href="#">View public page</a>
+        </div>
+        <div id="status-notice"></div>
+
+        <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+          <button type="button" class="tab active" data-tab="overview">Overview</button>
+          <button type="button" class="tab" data-tab="inventory">Manage inventory</button>
+          <button type="button" class="tab" data-tab="add">Add product</button>
+          <button type="button" class="tab" data-tab="enquiries">Enquiries <span id="enq-count"></span></button>
+          <button type="button" class="tab" data-tab="reports">Stock reports <span id="rep-count"></span></button>
+          <button type="button" class="tab" data-tab="profile">Shop profile</button>
+        </nav>
+
+        <div data-panel="overview">
+          <div class="stats" id="stats"></div>
+          <div class="card section">
+            <h2>Daily 10-second check</h2>
+            <p class="muted">Customers trust stock that was confirmed recently. If your quantities are still correct, press this once a day. Anything older than <span id="stale-hours"></span> hours shows as "Needs confirmation".</p>
+            <button class="btn" type="button" id="confirm-all">Everything is still correct - confirm all stock</button>
+          </div>
+        </div>
+
+        <div data-panel="inventory" hidden>
+          <div class="section-head">
+            <input id="inv-filter" type="search" placeholder="Filter your products" maxlength="60" aria-label="Filter products">
+            <select id="inv-show" aria-label="Show">
+              <option value="all">Show: all</option>
+              <option value="attention">Show: needs attention</option>
+              <option value="out">Show: out of stock</option>
+            </select>
+          </div>
+          <div id="inventory"></div>
+          <p class="hint">Change quantity or price, then press Save on that row. Unticking "Available" hides the item as out of stock without losing the quantity.</p>
+        </div>
+
+        <div data-panel="add" hidden>
+          <div class="card">
+            <h2>1. Find the product in the catalogue</h2>
+            <p class="muted small">Always search first. One shared catalogue means customers can compare prices between shops.</p>
+            <input id="cat-search" type="search" placeholder="Type at least 2 letters, e.g. salt" maxlength="60" aria-label="Search catalogue">
+            <div id="cat-results" class="pick-list"></div>
+          </div>
+          <div class="card section" id="add-stock-card" hidden>
+            <h2>2. Set your price and stock</h2>
+            <p><strong id="add-product-name"></strong></p>
+            <form id="add-stock-form" class="grid-2">
+              <div class="field"><label for="add-price">Price (Rs.)</label><input id="add-price" type="number" min="0" max="10000000" step="0.01" required></div>
+              <div class="field"><label for="add-qty">Quantity in stock</label><input id="add-qty" type="number" min="0" max="1000000" step="1" required></div>
+              <div><button class="btn" type="submit" id="add-stock-btn">Add to my shop</button></div>
+            </form>
+          </div>
+          <div class="card section" id="new-product-card">
+            <h2>Not in the catalogue? Add a new product</h2>
+            <p class="muted small" id="new-product-note">Use the exact name printed on the pack. Duplicates are blocked automatically.</p>
+            <form id="new-product-form">
+              <div class="grid-2">
+                <div class="field"><label for="np-name">Product name</label><input id="np-name" required minlength="2" maxlength="120" placeholder="e.g. Iodised Salt"></div>
+                <div class="field"><label for="np-brand">Brand</label><input id="np-brand" maxlength="60" placeholder="e.g. Tata"></div>
+                <div class="field"><label for="np-unit">Pack size / unit</label><input id="np-unit" maxlength="30" placeholder="e.g. 1 kg, 500 ml, 1 piece"></div>
+                <div class="field"><label for="np-category">Category</label><select id="np-category" required></select></div>
+              </div>
+              <div class="field"><label for="np-desc">Description (optional)</label><textarea id="np-desc" maxlength="500"></textarea></div>
+              <div class="field"><label for="np-image">Photo (optional, max 2 MB)</label><input id="np-image" type="file" accept="image/jpeg,image/png,image/webp"></div>
+              <button class="btn" type="submit" id="np-btn">Create product</button>
+            </form>
+          </div>
+        </div>
+
+        <div data-panel="enquiries" hidden><div id="enquiries"></div></div>
+        <div data-panel="reports" hidden>
+          <p class="muted">Customers report when your listed stock did not match the shop. Fix the stock in Manage Inventory. Repeated reports are reviewed by the admin.</p>
+          <div id="reports"></div>
+        </div>
+        <div data-panel="profile" hidden>
+          <div class="card" id="profile-card"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

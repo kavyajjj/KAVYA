@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - LocalShop Finder</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0" defer></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="container" id="admin" hidden>
+      <h1 class="section">Admin dashboard</h1>
+      <div class="stats" id="stats"></div>
+
+      <nav class="tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="tab active" data-tab="pending">Pending shops <span id="pending-count"></span></button>
+        <button type="button" class="tab" data-tab="shops">All shops</button>
+        <button type="button" class="tab" data-tab="reports">Stock reports <span id="report-count"></span></button>
+        <button type="button" class="tab" data-tab="users">Users</button>
+        <button type="button" class="tab" data-tab="catalogue">Catalogue</button>
+        <button type="button" class="tab" data-tab="logs">Activity log</button>
+      </nav>
+
+      <div data-panel="pending">
+        <p class="muted">Verify each shop before approving: call the phone number, confirm the address, and visit if possible. Fake shops destroy customer trust.</p>
+        <div id="pending"></div>
+      </div>
+      <div data-panel="shops" hidden>
+        <input id="shop-filter" type="search" placeholder="Filter by name or locality" maxlength="60" aria-label="Filter shops">
+        <div id="shops" class="section"></div>
+      </div>
+      <div data-panel="reports" hidden>
+        <select id="report-filter" aria-label="Report status">
+          <option value="open">Open reports</option>
+          <option value="all">All reports</option>
+        </select>
+        <div id="reports" class="section"></div>
+      </div>
+      <div data-panel="users" hidden>
+        <input id="user-filter" type="search" placeholder="Filter by email or name" maxlength="80" aria-label="Filter users">
+        <div id="users" class="section"></div>
+      </div>
+      <div data-panel="catalogue" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <h2>Categories</h2>
+            <form id="cat-form" class="btn-row">
+              <input id="cat-name" required minlength="2" maxlength="60" placeholder="New category name" aria-label="New category name">
+              <button class="btn" type="submit">Add</button>
+            </form>
+            <div id="categories" class="pick-list"></div>
+          </div>
+          <div class="card">
+            <h2>Products</h2>
+            <input id="prod-filter" type="search" placeholder="Search products (find duplicates here)" maxlength="60" aria-label="Search products">
+            <div id="products" class="pick-list"></div>
+          </div>
+        </div>
+      </div>
+      <div data-panel="logs" hidden><div id="logs"></div></div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

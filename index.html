@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalShop Finder - Check availability before you leave home</title>
+  <meta name="description" content="Search products, discover nearby local shops and check stock availability and prices before visiting.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0" defer></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Find what you need. Before you leave home.</h1>
+        <p class="lead">Search products, discover nearby shops and check availability before visiting.</p>
+
+        <form id="search-form" class="search-box" role="search" autocomplete="off">
+          <div>
+            <label for="q">Product</label>
+            <input id="q" name="q" type="search" maxlength="80" placeholder="e.g. basmati rice, Tata salt, AA batteries">
+          </div>
+          <div>
+            <label for="category">Category</label>
+            <select id="category" name="category"><option value="">All categories</option></select>
+          </div>
+          <div>
+            <label for="locality">Locality</label>
+            <select id="locality" name="locality"><option value="">All localities</option></select>
+          </div>
+          <button class="btn" type="submit" id="search-btn">Search</button>
+        </form>
+        <div class="loc-row">
+          <button type="button" class="btn btn-ghost btn-small" id="geo-btn">Use my location</button>
+          <span id="geo-status" class="muted">Location is optional. It is only used to sort shops by distance and is never stored.</span>
+        </div>
+        <div class="chips" id="category-chips" aria-label="Browse by category"></div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-head">
+        <h2 id="results-title">Recently updated products</h2>
+        <div class="btn-row">
+          <label class="check small" for="only-stock"><input type="checkbox" id="only-stock"> In stock only</label>
+          <select id="sort" aria-label="Sort results" class="btn-small">
+            <option value="best">Sort: best match</option>
+            <option value="price">Sort: lowest price</option>
+            <option value="distance">Sort: nearest</option>
+            <option value="fresh">Sort: recently updated</option>
+          </select>
+        </div>
+      </div>
+      <div id="results" class="result-list"><div class="loading"><span class="spinner"></span> Loading...</div></div>
+    </section>
+
+    <section class="container section">
+      <div class="section-head">
+        <h2>Verified shops</h2>
+        <span class="muted small">Every shop is checked by our team before it appears here.</span>
+      </div>
+      <div id="shops" class="shop-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="report-dialog" aria-labelledby="report-title">
+    <form id="report-form" class="dialog-body" method="dialog">
+      <h2 id="report-title">Report incorrect stock</h2>
+      <p class="muted small" id="report-what"></p>
+      <div class="field">
+        <label for="report-reason">What was wrong?</label>
+        <select id="report-reason" required>
+          <option value="out_of_stock">Product was not available</option>
+          <option value="wrong_price">Price was different</option>
+          <option value="shop_closed">Shop was closed</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="report-note">Details (optional)</label>
+        <textarea id="report-note" maxlength="500"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="submit" id="report-submit">Send report</button>
+        <button class="btn btn-ghost" type="button" id="report-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>
